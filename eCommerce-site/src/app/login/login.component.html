@@ -1,0 +1,49 @@
+<div class="login-container">
+    <h2>Login</h2>
+  
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="username">Email</label><label class="asterisk">*</label>
+        <input id="username" type="text" class="form-control" formControlName="username"  placeholder="Enter your email" autofocus required maxlength="50">
+        <div class="validationErrorContainer">
+          <label *ngIf="isSubmitted && loginForm.get('username')?.hasError('required') && isSubmitted && loginForm.get('username')?.value == ''">Email is required</label>
+          <label *ngIf="loginForm.get('username')?.invalid  && loginForm.get('username')?.value != ''">Invalid Email Id</label>                  
+        </div>
+      </div>
+  
+      <div class="form-group">
+        <label for="password">Password</label>
+        <label class="asterisk">*</label>
+        <div class="password-container">
+          <input
+            id="password"
+            [type]="passwordVisible ? 'text' : 'password'"
+            class="form-control"
+            formControlName="password"
+            placeholder="Enter your password"
+          />
+          <span
+            class="eye-icon"
+            (click)="togglePasswordVisibility()"
+            aria-label="Toggle password visibility"
+          ></span>
+        </div>
+        <div class="validationErrorContainer">
+          <label *ngIf="isSubmitted && loginForm.get('password')?.hasError('required') && isSubmitted && loginForm.get('password')?.value == ''">Password is required</label>
+          <label *ngIf="loginForm.get('password')?.invalid  && loginForm.get('password')?.value != ''">Invalid Password</label>                  
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <a routerLink="/forgot-password" class="link">Forgot Password?</a>&nbsp;
+        <a routerLink="/registration" class="link">Register</a>
+      </div>
+  
+      <button type="submit" class="btn btn-primary">
+        <!-- [disabled]="loginForm.invalid || isLoading" -->
+        <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        Login
+      </button>
+    </form>
+  </div>
+  

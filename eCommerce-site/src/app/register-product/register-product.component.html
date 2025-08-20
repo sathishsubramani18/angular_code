@@ -1,0 +1,30 @@
+<button class="btn btn-primary"style="width:10%; float:right"  (click)="openAddRoleModal()">    
+    Add Items
+  </button>
+  <app-add-edit-items (roleAdded)="handleRoleAdded($event)" #addRoleModal></app-add-edit-items>
+<div class="data-grid">
+    <h2>Registered Items</h2>
+    <table border="1">
+      <thead>
+        <tr>
+          <th>Edit</th>
+          <th>Delete</th>
+          <th>Role</th>
+          <th>Name</th>
+          <th>Age</th>
+          <th>Country</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of gridData">
+          <td><button class="btn"> Edit</button></td>
+          <td><button class="btn">Delete</button></td>
+          <td>{{ row.role }}</td>
+          <td>{{ row.name }}</td>
+          <td>{{ row.age }}</td>
+          <td>{{ row.country }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  

@@ -1,0 +1,70 @@
+/* dashboard.component.css */
+.dashboard-container {
+    padding: 20px;
+    background-color: #fff;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .stats {
+    margin-top: 20px;
+    padding: 10px;
+    background-color: #f4f4f4;
+    border-radius: 8px;
+  }
+  
+  .stats h3 {
+    margin-bottom: 10px;
+  }
+  
+  .stats ul {
+    list-style-type: none;
+    padding-left: 0;
+  }
+  
+  .stats ul li {
+    font-size: 18px;
+  }
+
+
+  //navbar
+
+  /* navbar.component.css */
+/* menubar.component.css */
+.menubar {
+    background-color: #333;
+    color: white;
+    padding: 2px 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 125px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .menu {
+    list-style: none;
+    padding: 0;
+  }
+  
+  .menu li {
+    margin: 15px 0;
+  }
+  
+  .menu li a {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+  }
+  
+  .menu li a:hover {
+    background-color: #575757;
+    padding: 5px;
+  }
+  
+
+  //////
+  

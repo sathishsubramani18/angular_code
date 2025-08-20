@@ -1,0 +1,40 @@
+<div class="modal-backdrop" *ngIf="isOpen">
+    <div class="modal-container">
+      <h3>Add New Role</h3>
+      <form [formGroup]="roleForm" (ngSubmit)="submit()">
+        <div class="form-group">
+          <label for="roleName">Role Name</label>
+          <input id="roleName" formControlName="roleName" maxlength="30"/>          
+        </div>
+        <div class="form-group">
+          <label for="roleName">Name</label>
+          <input id="roleName" formControlName="name" />          
+        </div>
+        <div class="form-group">
+          <label for="roleName">Age</label>
+          <input id="roleName" formControlName="age" type="number" maxlength="3"/>          
+        </div>
+        <div class="form-group">
+          <label for="roleName">Country</label>
+          <input id="roleName" formControlName="country" />          
+        </div>
+        <div class="form-group file-upload-group">
+            <label>Upload File (optional)</label>
+            
+            <div class="file-upload-wrapper">
+              <input type="text" [value]="selectedFile?.name || ''" placeholder="No file chosen" readonly />
+          
+              <button type="button" (click)="fileInput.click()">Choose file </button>
+              
+              <!-- Hidden real file input -->
+              <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none;" />
+            </div>
+          </div>
+        <div class="buttons">
+          <button type="button" (click)="close()">Cancel</button>
+          <button type="submit" [disabled]="roleForm.invalid">Add</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  

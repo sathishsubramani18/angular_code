@@ -1,0 +1,45 @@
+<div class="login-container">
+    <h2>Registration</h2>
+  
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="username">Name of the Organization</label>
+        <input id="username" type="text" class="form-control" formControlName="username" autofocus>
+      </div>
+  
+      <div class="form-group">
+        <label for="username">Owner Name</label>
+        <input id="username" type="text" class="form-control" formControlName="username" autofocus>
+      </div>
+      <div class="form-group">
+        <label for="username">Product Description</label>
+        <input id="username" type="text" class="form-control" formControlName="username" autofocus>
+      </div>
+      <div class="form-group">
+        <label for="username">Email</label>
+        <input id="username" type="text" class="form-control" formControlName="username" autofocus>
+      </div>
+      <div class="form-group">
+        <label for="username">Phone Number</label>
+        <input id="username" type="text" class="form-control" formControlName="username" autofocus>
+      </div>
+      <div class="form-group">
+        <label for="username">Password</label>
+        <input id="username" type="text" class="form-control" formControlName="username" autofocus>
+      </div>
+      <div class="form-group">
+        <label for="username">Confirm Password</label>
+        <input id="username" type="text" class="form-control" formControlName="username" autofocus>
+      </div>
+      <div class="form-group">
+        <a routerLink="/forgot-password" class="link">Forgot Password?</a>&nbsp;
+        <a routerLink="/register" class="link">Register</a>
+      </div>
+  
+      <button type="submit" class="btn btn-primary" [disabled]="loginForm.invalid || isLoading">
+        <span *ngIf="isLoading" class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        Register
+      </button>
+    </form>
+  </div>
+  
